@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "volobox": {
+      "type": "http",
+      "url": "https://${VOLOBOX_MCP_HOST:-${user_config.instance_host}}/mcp/core",
+      "headers": {
+        "X-Volobox-Client": "claude-code-plugin/0.1.0"
+      }
+    }
+  }
+}

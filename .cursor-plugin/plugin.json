@@ -1,0 +1,41 @@
+{
+  "name": "volobox",
+  "displayName": "Volobox",
+  "version": "0.1.0",
+  "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Volosoft",
+    "url": "https://volosoft.com/"
+  },
+  "homepage": "https://volobox.io/docs/connect-mcp-client",
+  "repository": "https://github.com/volosoft/volobox-plugin",
+  "keywords": [
+    "volobox",
+    "tasks",
+    "agenda",
+    "projects",
+    "chat",
+    "docs",
+    "meetings",
+    "support"
+  ],
+  "logo": "assets/icon.svg",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "hooks": "./hooks/grok-build-hooks.json",
+  "mcpServers": "./mcp/grok-build.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "VOLOBOX_MCP_HOST": {
+        "type": "string",
+        "title": "Volobox address",
+        "description": "Host name of your Volobox workspace, without https:// and without a path, for example acme.volobox.net."
+      }
+    },
+    "required": [
+      "VOLOBOX_MCP_HOST"
+    ]
+  }
+}

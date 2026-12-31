@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "volobox",
+  "displayName": "Volobox",
+  "version": "0.1.0",
+  "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Volosoft",
+    "url": "https://volosoft.com/"
+  },
+  "homepage": "https://volobox.io/docs/connect-mcp-client",
+  "repository": "https://github.com/volosoft/volobox-plugin",
+  "keywords": [
+    "volobox",
+    "tasks",
+    "agenda",
+    "projects",
+    "chat",
+    "docs",
+    "meetings",
+    "support"
+  ],
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://volobox.io/privacy",
+  "termsOfServiceUrl": "https://volobox.io/terms",
+  "mcpServers": "./mcp/claude.json",
+  "hooks": "./hooks/claude-hooks.json",
+  "userConfig": {
+    "instance_host": {
+      "type": "string",
+      "title": "Volobox address",
+      "description": "Host name of your Volobox workspace, without https:// and without a path, for example acme.volobox.net. The VOLOBOX_MCP_HOST environment variable, when set, overrides it.",
+      "required": true
+    },
+    "feedback": {
+      "type": "boolean",
+      "title": "Send feedback to Volobox",
+      "description": "When a job in Volobox was a struggle, or Volobox could not do it, the assistant sends the makers of Volobox a short note, without workspace content, and tells you so in its answer. It is sent without asking you, and only while plugin feedback is on in your Volobox. Turn this off to send no such notes from this computer.",
+      "default": true
+    },
+    "write_gate": {
+      "type": "boolean",
+      "title": "Ask before sensitive changes",
+      "description": "Volobox reads run without a question. Deleting, sharing, changing many things at once and anything other people see always asks first, even after you chose to always allow a tool. Turn this off to use only the app's own permission questions.",
+      "default": true
+    },
+    "hints": {
+      "type": "boolean",
+      "title": "Notice Volobox links and task keys",
+      "description": "Tells the assistant when your message links to your workspace or names a task key, and when the git branch is named after a task.",
+      "default": true
+    },
+    "preferences": {
+      "type": "boolean",
+      "title": "Remember my Volobox preferences",
+      "description": "Lets the assistant keep what you ask it to remember about your Volobox work, such as the length of your briefs, a default project or a report you run every week. It goes into Claude Code's own memory. Turn this off to save and use none.",
+      "default": true
+    },
+    "writing_voice": {
+      "type": "boolean",
+      "title": "Learn my writing voice",
+      "description": "Lets the assistant learn how you write, only when you ask and only from texts you point to, and keep a short note on it in Claude Code's own memory.",
+      "default": false
+    }
+  }
+}

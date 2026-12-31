@@ -1,0 +1,9 @@
+interface:
+  display_name: "Volobox"
+  short_description: "Work in your team's Volobox workspace"
+  icon_small: "../../assets/icon.svg"
+  icon_large: "../../assets/icon.png"
+  brand_color: "#3C6FFF"
+  default_prompt: "What needs me in Volobox today?"
+policy:
+  allow_implicit_invocation: true

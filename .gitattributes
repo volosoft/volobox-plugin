@@ -1,0 +1,3 @@
+# The skill rules and the hook wrapper expect these line ends on every system.
+* text=auto eol=lf
+*.png binary

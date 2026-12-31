@@ -1,0 +1,10 @@
+schema_version: "1.0"
+name: select-none-git
+description: Ordinary coding work is none of our business
+execution:
+  prompt: "Write a function that parses an ISO date in TypeScript."
+  max_turns: 3
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+graders:
+  - { type: "tool_used", name: "loads no Volobox skill", tool: "Skill", input_match: "volobox:", min: 0, max: 0 }

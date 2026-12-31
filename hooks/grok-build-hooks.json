@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "\"${CURSOR_PLUGIN_ROOT}/scripts/run-hook.cmd\" grok-build session-start",
+        "timeout": 10
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "\"${CURSOR_PLUGIN_ROOT}/scripts/run-hook.cmd\" grok-build prompt",
+        "timeout": 5
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "\"${CURSOR_PLUGIN_ROOT}/scripts/run-hook.cmd\" grok-build tool-result",
+        "timeout": 5,
+        "matcher": "^MCP:volobox_.+$"
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": "\"${CURSOR_PLUGIN_ROOT}/scripts/run-hook.cmd\" grok-build tool-failure",
+        "timeout": 5,
+        "matcher": "^MCP:volobox_.+$"
+      }
+    ]
+  }
+}

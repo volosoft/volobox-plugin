@@ -1,0 +1,16 @@
+{
+  "name": "volobox",
+  "owner": {
+    "name": "Volosoft"
+  },
+  "metadata": {
+    "description": "The official Volobox plugin."
+  },
+  "plugins": [
+    {
+      "name": "volobox",
+      "source": "./",
+      "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access."
+    }
+  ]
+}

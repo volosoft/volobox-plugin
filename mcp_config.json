@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "volobox": {
+      "url": "https://${VOLOBOX_MCP_HOST}/mcp/core",
+      "headers": {
+        "X-Volobox-Client": "antigravity-plugin/0.1.0"
+      },
+      "variables": [
+        {
+          "name": "VOLOBOX_MCP_HOST",
+          "title": "Volobox address",
+          "description": "Host name of your Volobox workspace, without https:// and without a path, for example acme.volobox.net",
+          "link": "https://volobox.io/docs/connect-mcp-client"
+        }
+      ]
+    }
+  }
+}

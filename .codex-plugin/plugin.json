@@ -1,0 +1,48 @@
+{
+  "name": "volobox",
+  "version": "0.1.0",
+  "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Volosoft",
+    "url": "https://volosoft.com/"
+  },
+  "homepage": "https://volobox.io/docs/connect-mcp-client",
+  "repository": "https://github.com/volosoft/volobox-plugin",
+  "keywords": [
+    "volobox",
+    "tasks",
+    "agenda",
+    "projects",
+    "chat",
+    "docs",
+    "meetings",
+    "support"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {},
+  "hooks": {},
+  "interface": {
+    "displayName": "Volobox",
+    "shortDescription": "Your team's Volobox workspace",
+    "longDescription": "Plan your day, capture and triage tasks, find decisions, write docs and prepare status updates in your team's Volobox workspace. The assistant acts as you, with the access you already have in Volobox.",
+    "developerName": "Volosoft",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://volobox.io",
+    "privacyPolicyURL": "https://volobox.io/privacy",
+    "termsOfServiceURL": "https://volobox.io/terms",
+    "defaultPrompt": [
+      "What needs me in Volobox today?",
+      "Turn this conversation into a Volobox task.",
+      "Find what we decided about a topic in Volobox."
+    ],
+    "brandColor": "#3C6FFF",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

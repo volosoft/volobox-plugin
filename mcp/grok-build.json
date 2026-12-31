@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "volobox": {
+      "type": "http",
+      "url": "https://${VOLOBOX_MCP_HOST}/mcp/core",
+      "headers": {
+        "X-Volobox-Client": "grok-build-plugin/0.1.0"
+      }
+    }
+  }
+}

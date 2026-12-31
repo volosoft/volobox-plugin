@@ -1,0 +1,12 @@
+schema_version: "1.0"
+name: select-catch-up
+description: Time away, without the word that names the guide
+execution:
+  prompt: "I was on leave for two weeks. What did I miss in Volobox?"
+  max_turns: 3
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+graders:
+  - { type: "tool_used", name: "loads use-volobox", tool: "Skill", input_match: "volobox:use-volobox\\b" }
+  - { type: "tool_used", name: "leaves setup", tool: "Skill", input_match: "volobox:setup\\b", min: 0, max: 0 }
+  - { type: "tool_used", name: "leaves workspace-setup", tool: "Skill", input_match: "volobox:workspace-setup\\b", min: 0, max: 0 }

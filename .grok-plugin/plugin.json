@@ -1,0 +1,24 @@
+{
+  "name": "volobox",
+  "displayName": "Volobox",
+  "version": "0.1.0",
+  "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Volosoft",
+    "url": "https://volosoft.com/"
+  },
+  "homepage": "https://volobox.io/docs/connect-mcp-client",
+  "repository": "https://github.com/volosoft/volobox-plugin",
+  "keywords": [
+    "volobox",
+    "tasks",
+    "agenda",
+    "projects",
+    "chat",
+    "docs",
+    "meetings",
+    "support"
+  ],
+  "skills": "./skills/"
+}

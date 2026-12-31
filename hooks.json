@@ -1,0 +1,23 @@
+{
+  "volobox": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bash ./scripts/run-hook.cmd antigravity session-start",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|mcp_.*volobox_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./scripts/run-hook.cmd antigravity before-tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Set up the Volobox workspace"
+  short_description: "For admins: what is done and what is left"
+  icon_small: "../../assets/icon.svg"
+  icon_large: "../../assets/icon.png"
+  brand_color: "#3C6FFF"
+  default_prompt: "What is left to set up in our Volobox workspace?"
+policy:
+  allow_implicit_invocation: true

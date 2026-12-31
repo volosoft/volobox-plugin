@@ -1,0 +1,22 @@
+{
+  "name": "volobox-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Volobox plugin for Claude Code, Codex, Grok Build and Antigravity.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://volobox.io/docs/connect-mcp-client",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volosoft/volobox-plugin.git"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:claude": "claude plugin validate .",
+    "check": "npm run validate && npm test"
+  }
+}

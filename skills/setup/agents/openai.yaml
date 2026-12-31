@@ -1,0 +1,9 @@
+interface:
+  display_name: "Connect Volobox"
+  short_description: "Connect this app or repair the sign-in"
+  icon_small: "../../assets/icon.svg"
+  icon_large: "../../assets/icon.png"
+  brand_color: "#3C6FFF"
+  default_prompt: "Connect this app to my team's Volobox workspace."
+policy:
+  allow_implicit_invocation: true

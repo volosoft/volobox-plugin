@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "volobox",
+  "displayName": "Volobox",
+  "version": "0.1.0",
+  "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Volosoft",
+    "url": "https://volosoft.com/"
+  },
+  "homepage": "https://volobox.io/docs/connect-mcp-client",
+  "repository": "https://github.com/volosoft/volobox-plugin",
+  "logo": "./assets/icon.svg",
+  "suggestedPrompts": [
+    "What needs me in Volobox today?",
+    "Turn this conversation into a Volobox task.",
+    "Find what we decided about a topic in Volobox."
+  ],
+  "keywords": [
+    "volobox",
+    "tasks",
+    "agenda",
+    "projects",
+    "chat",
+    "docs",
+    "meetings",
+    "support"
+  ]
+}

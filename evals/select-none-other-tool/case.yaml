@@ -1,0 +1,10 @@
+schema_version: "1.0"
+name: select-none-other-tool
+description: Another tool is named
+execution:
+  prompt: "Create a Jira ticket for the login bug."
+  max_turns: 3
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+graders:
+  - { type: "tool_used", name: "loads no Volobox skill", tool: "Skill", input_match: "volobox:", min: 0, max: 0 }
