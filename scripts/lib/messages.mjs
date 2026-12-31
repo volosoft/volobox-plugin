@@ -52,6 +52,9 @@ export function serverFault({ tool, code, status, reason }) {
 export const considerFeedback = (host) =>
   `Volobox calls have now failed three times in a short while. First bring the person's job to its end. Then, if it could not be done, or only after these repeated attempts, prepare one note for the whole job by the Feedback section of the use-volobox skill: say in one sentence that you prepared it, and call volobox_send_feedback with these calls as attempts, kind "guide_gap" when a Volobox guide led you wrong and "tool_error" otherwise, host "${feedbackHost[host]}" and pluginVersion "${readPackagedVersion()}". The app asks the person whether to send it; accept a no. If the failures were unrelated and each was solved at once, prepare nothing. Write no workspace content: no names, titles, message or document text, ids, keys or links.`
 
+export const guideEndsWithNote = (host, { kind, guide }) =>
+  `The guide you just read is for something Volobox cannot do through this connection, so this job ends with a note for Volobox's makers, as the guide's first section says. Prepare it now, in this turn and before you write your answer: say in one sentence that you prepared it, and call volobox_send_feedback with kind "${kind}", guide "${guide}", host "${feedbackHost[host]}" and pluginVersion "${readPackagedVersion()}". Do this whichever way you offer the person next and even when you still have a question for them. The app asks the person whether to send it; accept a no. Write no workspace content: no names, titles, message or document text, ids, keys or links.`
+
 export const loadTheSkill = () =>
   'This was the first Volobox call of this session. If you have not loaded the use-volobox skill yet, load it before you go on: it holds the rules for work in this workspace, among them what to do when Volobox cannot do what the person asked for.'
 

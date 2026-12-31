@@ -1,5 +1,5 @@
 import { checkAddress, parseHost } from './address.mjs'
-import { classify } from './classify.mjs'
+import { classify, parseObject, textOf } from './classify.mjs'
 import { describeOutdated, readPackagedVersion } from './version.mjs'
 import { readBranch } from './git-branch.mjs'
 import { formatContext, formatDecision, formatDeny, hostNames, readEvent } from './hosts.mjs'
@@ -16,6 +16,11 @@ const MAX_HINTS_PER_SESSION = 3
 const MAX_PROMPT_HINTS_PER_SESSION = 3
 const MAX_PROMPT_CHARS = 20_000
 const ATTEMPTS_BEFORE_FEEDBACK = 3
+// The kinds a guide may ask a note of; anything else in its answer is not a kind and is passed over.
+const NOTE_KINDS = new Set(['tool_error', 'guide_gap', 'setup_problem', 'suggestion'])
+// A guide's name is the workspace's text and goes into a sentence for the model, so only the shape of a name passes.
+const GUIDE_NAME = /^[a-z0-9]+(?:-[a-z0-9]+){0,7}$/
+const MAX_GUIDE_NOTES_PER_SESSION = 3
 // Failures that mean the job itself is not working. A refusal, an expired sign-in, a broken connection and a rate
 // limit have their own answer and are not counted.
 const STRUGGLE_KINDS = new Set(['error', 'mistake', 'unknown-operation'])
@@ -114,6 +119,16 @@ function onToolOutcome({ host, data, env, now, failed }) {
   // The rules for this workspace are in a skill the app may not have loaded: a model that was told to use the
   // connection calls the tools directly. Said once, after the first call that worked.
   if (!failed && !data.failed && cap.claim('skill', 'rules', 1)) notes.push(messages.loadTheSkill())
+
+  // A guide that only describes what this connection cannot do itself says so in its answer. The model tends to
+  // read such a guide as the job done, so it is told here, once per guide, that the job ends with a note.
+  if (!failed && !data.failed && data.tool === 'volobox_get_guide' && !feedbackIsOff(env)) {
+    const guide = parseObject(textOf(data.result))
+    if (NOTE_KINDS.has(guide?.feedback) && typeof guide.name === 'string' && GUIDE_NAME.test(guide.name)
+      && cap.claim('guide-note', guide.name, MAX_GUIDE_NOTES_PER_SESSION)) {
+      notes.push(messages.guideEndsWithNote(host, { kind: guide.feedback, guide: guide.name }))
+    }
+  }
 
   if (!promptHintIsOff(env) || !branchHintIsOff(env)) rememberSlugs(findSlugs(data), workspaceOf(env), env)
 

@@ -38,7 +38,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "^mcp__.+__volobox_(?:read_action|call_action|get_connection|list_my_projects|get_project_by_id|list_project_tasks|get_task_by_key)$",
+        "matcher": "^mcp__.+__volobox_(?:read_action|call_action|get_connection|get_guide|list_my_projects|get_project_by_id|list_project_tasks|get_task_by_key)$",
         "hooks": [
           {
             "type": "command",
