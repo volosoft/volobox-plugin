@@ -79,10 +79,9 @@ test('a feedback note never depends on a second file', () => {
     assert.ok(problems(text.replaceAll(part, 'x')).length > 0, part)
   }
   const section = text.split('## 6. Feedback')[1]
-  assert.match(section, /Do not ask first and do not offer it: while plugin feedback is on, the note is sent without a question/)
-  assert.match(section, /Some apps ask the person before any tool call/)
-  assert.match(section, /If the app asks and the person declines, accept it.*do not send again for the same job/)
-  assert.doesNotMatch(section, /`details`|asks whether to send it|in the background/)
+  assert.match(section, /asks whether to send it/)
+  assert.match(section, /do not offer again for the same job/)
+  assert.doesNotMatch(section, /`details`|without asking|in the background/)
 })
 
 test('preferences go into the memory of the app, by rules that stand in the skill', () => {
@@ -122,7 +121,7 @@ test('the evals cover the choice of every skill and answer only for tools that e
   assert.ok(texts.filter((text) => text.includes('loads no Volobox skill')).length >= 2)
 
   const gate = readJson('scripts/write-gate.json')
-  const tools = [...gate.approvedReads, ...gate.approvedBySetting, ...Object.keys(gate.askTools), ...gate.judgedByArguments, ...gate.leftToHost]
+  const tools = [...gate.approvedReads, ...Object.keys(gate.askTools), ...gate.judgedByArguments, ...gate.leftToHost]
   for (const file of readdirSync(`${root}evals/mocks/volobox`)) {
     assert.ok(tools.includes(file.replace('.md', '')), file)
     assert.doesNotThrow(() => readJson(`evals/mocks/volobox/${file}`), file)

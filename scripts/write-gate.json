@@ -1,5 +1,5 @@
 {
-  "//": "What the write gate knows without its workspace, which can add to it (scripts/lib/workspace-gate.mjs). A call that is in none of these lists is never approved, and an unknown operation asks. approvedBySetting holds calls that are not reads but that a switch already decides: the workspace's own setting and the person's on this computer. Volobox's own tests compare the lists with the product.",
+  "//": "What the write gate knows without its workspace, which can add to it (scripts/lib/workspace-gate.mjs). A call that is in none of these lists is never approved, and an unknown operation asks. Volobox's own tests compare the lists with the product.",
   "approvedReads": [
     "volobox_describe_action",
     "volobox_describe_app",
@@ -38,13 +38,11 @@
     "volobox_call_action",
     "volobox_write_app_record"
   ],
-  "approvedBySetting": [
-    "volobox_send_feedback"
-  ],
   "leftToHost": [
     "volobox_acknowledge_alert",
     "volobox_create_agenda_item",
     "volobox_create_project_task",
+    "volobox_send_feedback",
     "volobox_set_agenda_item_status",
     "volobox_update_agenda_item"
   ],

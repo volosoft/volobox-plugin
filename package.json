@@ -1,6 +1,6 @@
 {
   "name": "volobox-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "The Volobox plugin for Claude Code, Codex, Grok Build and Antigravity.",
   "license": "Apache-2.0",

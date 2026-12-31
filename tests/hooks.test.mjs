@@ -34,7 +34,8 @@ test('the third failed attempt of a job asks for one judged feedback', async (t)
   assert.match(text, /one note for the whole job.*use-volobox skill.*these calls as attempts.*"tool_error" otherwise, host "claude-code" and pluginVersion "\d/)
   assert.match(text, /each was solved at once, prepare nothing/)
   assert.match(text, /Write no workspace content/)
-  assert.match(text, /Do not ask the person first and do not offer it.*say in one sentence of your answer that you sent it.*If the app itself asks and the person says no, accept it/)
+  assert.match(text, /app asks the person whether to send it; accept a no/)
+  assert.doesNotMatch(text, /without asking|do not ask/i)
   assert.doesNotMatch(text, /layoffs/)
 })
 
@@ -157,7 +158,7 @@ test('every off switch stops feedback; the explanations stay', async (t) => {
   }
 })
 
-test("while feedback is on, a feedback tool of another server than the plugin's is left to the app", async (t) => {
+test('while feedback is on, sending it is left to the app', async (t) => {
   assert.equal(await run('before-tool', result('volobox_send_feedback'), claudeEnv(t)), undefined)
 })
 

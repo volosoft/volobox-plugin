@@ -94,7 +94,7 @@ function onBeforeTool({ host, data, env }) {
   if (writeGateIsOff(env) || data.asksNothing) return undefined
 
   const verdict = judgeCall(data.tool, data.input, effectivePolicy(readPolicy(), workspaceOf(env), env))
-  if (verdict?.decision === 'allow') return data.isOwnServer ? formatDecision(host, { decision: 'allow', reason: messages.approved(verdict.reason) }) : undefined
+  if (verdict?.decision === 'allow') return data.isOwnServer ? formatDecision(host, { decision: 'allow', reason: messages.readApproved() }) : undefined
   return verdict && formatDecision(host, { decision: 'ask', reason: messages.askFirst(verdict.reason) })
 }
 

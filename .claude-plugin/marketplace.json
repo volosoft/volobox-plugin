@@ -11,7 +11,7 @@
       "name": "volobox",
       "source": "./",
       "description": "Work in your team's Volobox workspace from your AI app: tasks, agenda, requests, chats, docs, meetings and tickets, with your own access.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity",
       "homepage": "https://volobox.io/docs/connect-mcp-client",
       "repository": "https://github.com/volosoft/volobox-plugin",

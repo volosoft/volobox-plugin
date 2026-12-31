@@ -1,5 +1,5 @@
-// Decides a Volobox call before it runs, from the call alone: reads pass, a call that a switch already decides passes,
-// sensitive writes ask, and everything else is left to the AI app. The lists are in scripts/write-gate.json; the workspace can add to them (workspace-gate.mjs).
+// Decides a Volobox call before it runs, from the call alone: reads pass, sensitive writes ask, and everything else
+// is left to the AI app. The lists are in scripts/write-gate.json; the workspace can add to them (workspace-gate.mjs).
 import { readFileSync } from 'node:fs'
 
 const MANY = 10
@@ -7,13 +7,10 @@ const MANY = 10
 export const readPolicy = () => JSON.parse(readFileSync(new URL('../write-gate.json', import.meta.url), 'utf8'))
 
 /**
- * @returns {{decision: 'allow', reason: 'read' | 'setting'} | {decision: 'ask', reason: string} | undefined} undefined
- *   leaves it to the AI app.
+ * @returns {{decision: 'allow'} | {decision: 'ask', reason: string} | undefined} undefined leaves it to the AI app.
  */
 export function judgeCall(tool, input, policy = readPolicy()) {
-  if (policy.approvedReads.includes(tool)) return { decision: 'allow', reason: 'read' }
-  // Not a read: the workspace's setting and the person's own switch say whether it happens, and neither needs a question.
-  if (policy.approvedBySetting.includes(tool)) return { decision: 'allow', reason: 'setting' }
+  if (policy.approvedReads.includes(tool)) return { decision: 'allow' }
   if (Object.hasOwn(policy.askTools, tool)) return { decision: 'ask', reason: policy.askTools[tool] }
   if (tool === 'volobox_call_action') return judgeOperation(input?.id, input?.body, policy)
   if (tool === 'volobox_write_app_record') {

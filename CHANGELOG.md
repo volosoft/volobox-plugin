@@ -2,6 +2,12 @@
 
 Each entry says what changes for the person who uses the plugin. Guides are not listed here: they come from the workspace.
 
+## 0.1.1
+
+- Feedback asks first. The assistant prepares the note and your AI app shows it and asks before it is sent; in 0.1.0 a note was sent without a question while feedback was on. The setting is named **Offer to send feedback to Volobox** again.
+- When the limit for notes is reached, the assistant is told whose limit it was and how long to wait, says so once, and prepares no other note until then.
+- The README has a section on privacy and data: where your data goes, what the plugin asks for by itself, and a link to Volobox's privacy policy.
+
 ## 0.1.0
 
 First version.
