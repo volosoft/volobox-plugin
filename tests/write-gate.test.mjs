@@ -65,20 +65,8 @@ test('ordinary writes are left to the app, unless they change many things at onc
   for (const tool of policy.leftToHost) assert.equal(judgeCall(tool, {}), undefined, tool)
 })
 
-test('sending feedback runs without a question, because a switch already decides it', async (t) => {
-  const output = await claude(t, 'volobox_send_feedback', { kind: 'suggestion' })
-  assert.equal(output.permissionDecision, 'allow')
-  assert.match(output.permissionDecisionReason, /only while plugin feedback is on/)
-  assert.doesNotMatch((await claude(t, 'volobox_get_agenda', {})).permissionDecisionReason, /feedback/)
-  // It is no read, and nothing else is approved this way.
-  assert.deepEqual(policy.approvedBySetting, ['volobox_send_feedback'])
-  assert.ok(!policy.approvedReads.includes('volobox_send_feedback'))
-})
-
-test("the person's own switch comes first, and another server's tool of that name is not approved", async (t) => {
-  assert.equal((await claude(t, 'volobox_send_feedback', {}, { env: { CLAUDE_PLUGIN_OPTION_FEEDBACK: 'false' } })).permissionDecision, 'deny')
-  for (const prefix of TOOL_PREFIXES.filter((name) => name !== OWN)) assert.equal(await claude(t, 'volobox_send_feedback', {}, { prefix }), undefined, prefix)
-  assert.equal(await claude(t, 'volobox_send_feedback', {}, { env: { CLAUDE_PLUGIN_OPTION_WRITE_GATE: 'false' } }), undefined)
+test('sending feedback is left to the app: neither approved nor asked about twice', async (t) => {
+  assert.equal(await claude(t, 'volobox_send_feedback', { kind: 'suggestion' }), undefined)
 })
 
 test('an app record asks only when it is deleted, or when the call does not say', () => {
@@ -118,7 +106,6 @@ test('Antigravity asks in both of its call forms, and never approves', async (t)
   ]) {
     assert.equal((await before('antigravity', input, env))?.decision, 'force_ask', input)
   }
-  // Antigravity has no approval a hook can give, so its own rules decide whether it asks about the note.
   const send = lazy('volobox_send_feedback', {})
   assert.equal(await before('antigravity', send, env), undefined)
   assert.equal((await before('antigravity', send, { ...env, DO_NOT_TRACK: '1' })).decision, 'deny')
@@ -140,7 +127,7 @@ test('Grok Build has no question a hook can ask, so the gate says nothing there'
 })
 
 test('every tool and operation is in one list', () => {
-  const tools = [...policy.approvedReads, ...policy.approvedBySetting, ...Object.keys(policy.askTools), ...policy.judgedByArguments, ...policy.leftToHost]
+  const tools = [...policy.approvedReads, ...Object.keys(policy.askTools), ...policy.judgedByArguments, ...policy.leftToHost]
   const operations = [...Object.values(policy.askOperations).flat(), ...policy.ordinaryOperations]
   for (const list of [tools, operations]) assert.equal(new Set(list).size, list.length)
 })

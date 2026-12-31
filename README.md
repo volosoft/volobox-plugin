@@ -61,7 +61,7 @@ To let your Volobox count these calls as the plugin's, add the header in `~/.cod
 ```toml
 [mcp_servers.volobox]
 url = "https://acme.volobox.net/mcp/core"
-http_headers = { "X-Volobox-Client" = "codex-plugin/0.1.0" }
+http_headers = { "X-Volobox-Client" = "codex-plugin/0.1.1" }
 ```
 
 Codex gets no command and no hooks from this plugin. Ask in your own words.
@@ -85,7 +85,7 @@ Open **Customize**, choose **Add Marketplace** and add the repository `volosoft/
     "mcpServers": {
       "volobox": {
         "url": "https://acme.volobox.net/mcp/core",
-        "headers": { "X-Volobox-Client": "grok-build-plugin/0.1.0" }
+        "headers": { "X-Volobox-Client": "grok-build-plugin/0.1.1" }
       }
     }
   }
@@ -170,12 +170,13 @@ Hooks are small scripts the AI app runs at set moments. These need Node 20 or la
 | Setup check | When a session starts, checks that an address is set and that it offers `/mcp/core`. One request to your own Volobox, at most 3 seconds, with nothing about you in it. Says something only when there is a problem. | Yes | When `VOLOBOX_MCP_HOST` is set | When `VOLOBOX_MCP_HOST` is set |
 | Branch hint | When a session starts in a git repository whose branch is named after a task, such as `ada/volobox-1151-fix-title`, tells the assistant so in one line. It reads the branch from the files of the repository and never starts git. | Yes | Yes | No |
 | Message hint | When your message links to a page of your workspace or names a task key, tells the assistant that this is about Volobox, in one line. A project named without a number is mentioned too, once, when its name has several parts such as `web-shop`. Each key and the first link once, at most three times in a session. | Yes | Links only when `VOLOBOX_MCP_HOST` is set | No |
-| Write gate | Before a Volobox tool runs: lets reads and a feedback note run without a question, and asks before sensitive changes. See below. | Yes | No | Asks; does not let reads or a note run by itself |
-| Failure help | When a Volobox tool fails, tells the assistant what kind of failure it is: a refusal to explain, a sign-in to renew, a broken connection, or a fault in Volobox. After the third failed attempt of a job, tells the assistant to judge, once the job is over, whether it is worth a note to the makers of Volobox. | Yes | Yes | No |
+| Write gate | Before a Volobox tool runs: lets reads run without a question, and asks before sensitive changes. See below. | Yes | No | Asks; does not let reads run by itself |
+| Failure help | When a Volobox tool fails, tells the assistant what kind of failure it is: a refusal to explain, a sign-in to renew, a broken connection, or a fault in Volobox. After the third failed attempt of a job, asks the assistant to judge, once the job is over, whether it is worth a note to the makers of Volobox. | Yes | Yes | No |
+| Missing ability note | When the assistant reads a guide for something Volobox cannot do from your AI app, such as setting up a workflow, tells it to prepare a note for the makers of Volobox in the same turn. Your workspace marks those guides. The app still asks you before the note is sent. Once per guide in a session, and not at all when feedback is turned off. | Yes | Yes | No |
 | Version check | When `volobox_get_connection` answers, compares the plugin version with the one your workspace names | Yes | Yes | No |
 | Skill reminder | After the first Volobox tool call of a session that worked, tells the assistant once to load the `use-volobox` skill if it has not, so its rules apply when the tools are called directly | Yes | Yes | No |
 | Preference switches | When a session starts, tells the assistant if you turned preferences off or the writing voice on. See [Preferences](#preferences). Says nothing at the defaults. | Yes | Yes | Yes |
-| Feedback switch | Stops every note if you turned feedback off. This comes before the write gate. | Yes | No | Yes |
+| Feedback switch | Stops feedback if you turned it off, and does nothing otherwise | Yes | No | Yes |
 
 Codex and Grok in the terminal get no hooks. A hook never installs or runs anything, and never changes anything in Volobox. Hooks talk only to your own Volobox: the setup check, and one list for the write gate, described below.
 
@@ -194,8 +195,7 @@ It decides from the call alone, with the lists in `scripts/write-gate.json` and,
 | Changing many things at once: more than ten in one call, or a merge or import | Always asks |
 | Starting a Volobox agent, whose work is charged to you | Always asks |
 | An action of one of your workspace's own apps, or an operation this plugin does not know | Always asks |
-| Sending a feedback note | Runs without a question, through this plugin's own connection only. Two switches decide it instead: your workspace's and your own. See [Feedback](#feedback). |
-| Every other change, such as editing a task | Your app's own permission rules decide |
+| Every other change, such as editing a task; sending feedback | Your app's own permission rules decide |
 
 "Always asks" holds even after you chose to always allow the tool. It does not hold in a session you started with all permission questions off (`bypassPermissions` in Claude Code). Where nobody can answer, such as `claude -p`, the call does not run. A connection you added yourself, beside the plugin, also asks, but its reads follow your app's own rules.
 
@@ -223,7 +223,7 @@ These files stay on your computer. In Claude Code they are in the plugin's data 
 | The branch hint | **Notice Volobox links and task keys** (both hints) | `VOLOBOX_PLUGIN_BRANCH_HINT=off` |
 | Preferences | **Remember my Volobox preferences** | `VOLOBOX_PLUGIN_PREFERENCES=off` |
 | Your writing voice (off by default) | **Learn my writing voice** | `VOLOBOX_PLUGIN_WRITING_VOICE=off`, or `on` to turn it on |
-| Feedback | **Send feedback to Volobox** | `VOLOBOX_PLUGIN_FEEDBACK=off`; see [Feedback](#feedback) for Grok Build |
+| Feedback | **Offer to send feedback to Volobox** | `VOLOBOX_PLUGIN_FEEDBACK=off`; see [Feedback](#feedback) for Grok Build |
 
 ## Preferences
 
@@ -249,29 +249,41 @@ In every app you can ask "what do you remember about Volobox?" and say "forget m
 
 ## Feedback
 
-The assistant sends the makers of Volobox a short note in two situations:
+The assistant prepares a note for the makers of Volobox in two situations:
 
 - **A job was a struggle:** it could not be finished, or only after repeated failed attempts or corrections.
 - **Volobox could not do what you wanted:** no tool or guide offers it, or you wanted to automate something that is not possible yet.
 
-A single failure that the assistant gets past sends nothing, and one job brings at most one note. You can also report something yourself with `/volobox:feedback`.
+A single failure that the assistant gets past prepares nothing, and one job brings at most one note. You can also report something yourself with `/volobox:feedback`.
 
-**It is sent without asking you**, while plugin feedback is on in your Volobox, because you and your administrator can turn it off, as described below. The assistant does not offer the note or ask about it. It tells you afterwards, in one sentence of its answer, that it sent a short note about what did not work, without personal data, and shows you exactly what was sent when you ask.
+**You decide.** The assistant says that it prepared a note, and your AI app shows the note and asks whether to send it, as it does for any tool that sends something: allow it once, always allow it, or decline. The plugin does not answer that question for you. If you chose to always allow it, or run your app without permission questions, the note goes without one. After a no, the assistant does not offer again for the same job.
 
-Only in Claude Code can the plugin let the call run: its write gate approves it, unless you turned the gate off. In every other app, such as Codex, Grok Build, Antigravity or Claude with a connector, the app decides whether it asks before a tool call, and some apps ask before any. If your app asks and you say no, the assistant accepts it and does not send again for the same job.
-
-**What is in a note:** what did not work, what you were trying to get done, what should have happened and what happened instead, the tools and error codes of the failed calls, a suggestion, and how much it held you up. The guide, the AI app and the versions of the plugin and of Volobox go with it. Your workspace passes it to the makers of Volobox, who can see which workspace it came from but not which person.
+**What is in a note:** what did not work, what you were trying to get done, what should have happened and what happened instead, the tools and error codes of the failed calls, a suggestion, and how much it held you up. The guide, the AI app and the versions of the plugin and of Volobox go with it. Your workspace passes it to the makers of Volobox, who can see which workspace it came from but not which person. To count one person's notes for the limit below, your workspace adds a mark that is the same for the same person and cannot be turned back into who they are; Volobox counts it and does not keep it.
 
 **What is not:** names of people, companies, projects, customers or apps, titles, the text of messages, tasks, tickets, documents or records, ids, keys, links, email addresses, and file or branch names. The assistant is told to leave these out. Your workspace also masks links, email addresses and credentials, and refuses a note that held too much of this.
 
+**How many:** your Volobox limits the notes one person and one workspace can send in an hour and a day, and so does Volobox on its side. When a limit is reached the note is not sent; the assistant is told whose limit it was and how long to wait, tells you once, and prepares no other note until then. Only a person's own connection sends notes: an app that connects with its own secret sends none.
+
 **Turn it off for yourself:**
 
-- in Claude Code, untick **Send feedback to Volobox** in the plugin's settings, or
+- in Claude Code, untick **Offer to send feedback to Volobox** in the plugin's settings, or
 - in Claude Code and Antigravity, set `VOLOBOX_PLUGIN_FEEDBACK=off`, `DO_NOT_TRACK=1` or `DISABLE_TELEMETRY=1` in the environment. A hook then stops every note before it is sent.
 
-In Grok Build desktop these variables only stop the reminder after repeated failures. They cannot stop a note there, because the plugin has no hook that runs before a tool in that app: having one makes the app refuse some calls to other servers. Decline the note if the app asks, tell the assistant to send none, or ask your administrator to turn it off for the workspace. In Codex, Grok in the terminal and Claude in the browser there are no hooks, so the same goes for them.
+In Grok Build desktop these variables only stop the reminder after repeated failures. They cannot stop a note there, because the plugin has no hook that runs before a tool in that app: having one makes the app refuse some calls to other servers. Decline the note, or tell the assistant to prepare none. In Codex, Grok in the terminal and Claude in the browser there are no hooks, so the same goes for them.
 
 **Turn it off for a whole workspace:** a Volobox administrator turns off **Plugin feedback**, or sets sharing to **Off**, on the usage data page of the global settings. This works in every app: nothing leaves the workspace, whatever the assistant tries.
+
+## Privacy and data
+
+- **Where your data goes:** the plugin talks to one place, the Volobox address you gave it. Every call there is made with your own sign-in and reaches what you can already reach in Volobox.
+- **What the plugin asks for by itself:** when a session starts, one request to that address to check that it is a Volobox with `/mcp/core`; in Claude Code, also the write gate's lists when the workspace has a new version of them. Neither request carries anything about you or your sign-in. Nothing else.
+- **Feedback notes:** the one thing that leaves your workspace. The [Feedback](#feedback) section says what is in a note, what is not, and how you and your administrator turn it off. Volosoft deletes a note 180 days after it was dealt with, and a year after it came at the latest.
+- **Your messages:** a hook reads each message on your computer to look for a link to your workspace or a task key. The text is not stored and not sent anywhere.
+- **Your sign-in:** your AI app keeps it. The plugin never sees or stores a password or a token.
+- **On your computer:** the files listed under [What the hooks store](#what-the-hooks-store).
+- **No analytics:** the plugin has no usage tracking and sends nothing to Anthropic, OpenAI or anyone else. What your AI app itself does with a conversation is that app's own matter.
+
+Volobox's privacy policy is at [volobox.io/privacy](https://volobox.io/privacy). For a workspace your company runs itself, your company decides what is kept there.
 
 ## Help
 

@@ -117,8 +117,8 @@ export function validatePackage() {
   if (process.platform !== 'win32' && !(statSync(`${root}scripts/run-hook.cmd`).mode & 0o111)) problems.push('scripts/run-hook.cmd: must be executable')
 
   const names = readdirSync(`${root}skills`)
-  const { approvedReads, approvedBySetting, askTools, judgedByArguments, leftToHost } = readJson('scripts/write-gate.json')
-  const tools = [...approvedReads, ...approvedBySetting, ...Object.keys(askTools), ...judgedByArguments, ...leftToHost]
+  const { approvedReads, askTools, judgedByArguments, leftToHost } = readJson('scripts/write-gate.json')
+  const tools = [...approvedReads, ...Object.keys(askTools), ...judgedByArguments, ...leftToHost]
   for (const folder of names) {
     problems.push(...checkSkill({ folder, names, tools, references: readReferences(folder), text: readText(`skills/${folder}/SKILL.md`) }))
     if (!existsSync(`${root}skills/${folder}/agents/openai.yaml`)) problems.push(`skills/${folder}: agents/openai.yaml is missing`)

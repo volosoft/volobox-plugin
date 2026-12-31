@@ -44,16 +44,15 @@ export function parseDocument(value) {
   const names = (list, pattern) => Array.isArray(list) && list.length <= MAX_NAMES && list.every((name) => typeof name === 'string' && pattern.test(name))
   const entries = (map, isValue) => isObject(map) && Object.values(map).every(isValue)
   if (!isObject(value)) return undefined
-  // A Volobox from before this list existed leaves it out, and places those tools itself.
-  const { approvedReads, approvedBySetting = [], askTools, judgedByArguments, leftToHost, askOperations, ordinaryOperations } = value
+  const { approvedReads, askTools, judgedByArguments, leftToHost, askOperations, ordinaryOperations } = value
   const isValid =
-    [approvedReads, approvedBySetting, judgedByArguments, leftToHost].every((list) => names(list, TOOL)) &&
+    [approvedReads, judgedByArguments, leftToHost].every((list) => names(list, TOOL)) &&
     names(ordinaryOperations, OPERATION) &&
     entries(askTools, (reason) => names([reason], REASON)) &&
     names(Object.keys(askTools), TOOL) &&
     entries(askOperations, (list) => names(list, OPERATION)) &&
     names(Object.keys(askOperations), REASON)
-  return isValid ? { approvedReads, approvedBySetting, askTools, judgedByArguments, leftToHost, askOperations, ordinaryOperations } : undefined
+  return isValid ? { approvedReads, askTools, judgedByArguments, leftToHost, askOperations, ordinaryOperations } : undefined
 }
 
 /** The lists that decide: the package's, with what the workspace adds. */
@@ -68,8 +67,7 @@ export function effectivePolicy(packaged, workspace, env) {
  * app is not approved.
  */
 export function mergePolicies(packaged, server) {
-  const isKnown = (tool) =>
-    [packaged.approvedReads, packaged.approvedBySetting, packaged.judgedByArguments, packaged.leftToHost].some((list) => list.includes(tool)) || Object.hasOwn(packaged.askTools, tool)
+  const isKnown = (tool) => [packaged.approvedReads, packaged.judgedByArguments, packaged.leftToHost].some((list) => list.includes(tool)) || Object.hasOwn(packaged.askTools, tool)
   // How to judge a tool by its arguments is code of the package; one it does not know can only ask.
   const askTools = {
     ...Object.fromEntries(server.judgedByArguments.filter((tool) => !packaged.judgedByArguments.includes(tool)).map((tool) => [tool, 'unknown'])),
@@ -82,10 +80,6 @@ export function mergePolicies(packaged, server) {
     ...packaged.approvedReads.filter((tool) => !isStricter(tool)),
     ...server.approvedReads.filter((tool) => !isKnown(tool) && !isStricter(tool)),
   ]
-  const approvedBySetting = [
-    ...packaged.approvedBySetting.filter((tool) => !isStricter(tool)),
-    ...server.approvedBySetting.filter((tool) => !isKnown(tool) && !isStricter(tool)),
-  ]
 
   const askOperations = {}
   for (const [reason, ids] of [...Object.entries(packaged.askOperations), ...Object.entries(server.askOperations)]) {
@@ -93,7 +87,7 @@ export function mergePolicies(packaged, server) {
   }
   const asks = new Set(Object.values(askOperations).flat())
   const ordinaryOperations = [...new Set([...packaged.ordinaryOperations, ...server.ordinaryOperations])].filter((id) => !asks.has(id))
-  return { approvedReads, approvedBySetting, askTools, judgedByArguments, leftToHost: packaged.leftToHost, askOperations, ordinaryOperations }
+  return { approvedReads, askTools, judgedByArguments, leftToHost: packaged.leftToHost, askOperations, ordinaryOperations }
 }
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)

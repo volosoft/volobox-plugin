@@ -16,7 +16,7 @@ const HOST = 'acme.volobox.net'
 const OWN = 'mcp__plugin_volobox_volobox__'
 const [V1, V2] = ['1'.repeat(32), '2'.repeat(32)]
 const packaged = readPolicy()
-const EMPTY = { approvedReads: [], approvedBySetting: [], askTools: {}, judgedByArguments: [], leftToHost: [], askOperations: {}, ordinaryOperations: [] }
+const EMPTY = { approvedReads: [], askTools: {}, judgedByArguments: [], leftToHost: [], askOperations: {}, ordinaryOperations: [] }
 const NEWER = {
   ...EMPTY,
   approvedReads: ['volobox_get_forecast'],
@@ -157,7 +157,7 @@ test('the workspace cannot loosen what the package says', async (t) => {
   const env = claudeEnv(t)
   const everyTool = [...Object.keys(packaged.askTools), ...packaged.judgedByArguments, ...packaged.leftToHost]
   const everyAsk = Object.values(packaged.askOperations).flat()
-  await connect(env, serve({ ...EMPTY, approvedReads: everyTool, approvedBySetting: everyTool, ordinaryOperations: everyAsk }), gate(V1))
+  await connect(env, serve({ ...EMPTY, approvedReads: everyTool, ordinaryOperations: everyAsk }), gate(V1))
   for (const tool of Object.keys(packaged.askTools)) assert.equal(await decide(env, tool), 'ask', tool)
   for (const tool of packaged.leftToHost) assert.equal(await decide(env, tool), undefined, tool)
   for (const id of everyAsk) assert.equal(judgeCall(...operation(id), effectivePolicy(packaged, HOST, env))?.decision, 'ask', id)
@@ -169,9 +169,8 @@ test('the workspace can make more things ask, and take an approval back', () => 
     ...EMPTY,
     askTools: { volobox_get_agenda: 'reach', volobox_write_app_record: 'app' },
     judgedByArguments: ['volobox_do_anything'],
-    leftToHost: ['volobox_get_meeting', 'volobox_send_feedback'],
+    leftToHost: ['volobox_get_meeting'],
     approvedReads: ['volobox_do_anything', 'volobox_get_agenda'],
-    approvedBySetting: ['volobox_send_survey', 'volobox_get_agenda'],
     askOperations: { privacy: ['projects.projectTask.update'] },
   })
   const judge = (tool, input) => judgeCall(tool, input, merged)
@@ -179,19 +178,8 @@ test('the workspace can make more things ask, and take an approval back', () => 
   assert.equal(judge('volobox_write_app_record', { operation: 'create' }).decision, 'ask')
   assert.deepEqual(judge('volobox_do_anything', {}), { decision: 'ask', reason: 'unknown' })
   assert.equal(judge('volobox_get_meeting', {}), undefined)
-  assert.equal(judge('volobox_send_feedback', {}), undefined)
-  assert.deepEqual(judge('volobox_send_survey', {}), { decision: 'allow', reason: 'setting' })
   assert.deepEqual(judge(...operation('projects.projectTask.update')), { decision: 'ask', reason: 'privacy' })
   assert.equal(judge(...operation('projects.projectTask.create')), undefined)
-})
-
-test('a Volobox from before the list of calls a setting decides still gives a valid document, and its word counts', () => {
-  const { approvedBySetting, ...older } = { ...EMPTY, leftToHost: ['volobox_send_feedback'] }
-  const document = parseDocument(older)
-  assert.deepEqual(document.approvedBySetting, [])
-  assert.equal(judgeCall('volobox_send_feedback', {}, mergePolicies(packaged, document)), undefined)
-  assert.equal(judgeCall('volobox_send_feedback', {}, mergePolicies(packaged, parseDocument(EMPTY))).decision, 'allow')
-  assert.equal(parseDocument({ ...EMPTY, approvedBySetting: ['Bash'] }), undefined)
 })
 
 test('the packaged lists are a valid document, and merging them changes no decision', () => {

@@ -128,9 +128,9 @@ One note per job. For a struggle, wait until the job is finished or given up, th
 
 **Never in any field:** names of people, companies, projects, customers or apps; titles; text of messages, tasks, tickets, documents or records; ids, keys, links, email addresses, file or branch names; numbers that identify a record. Tool names, operation ids and error codes are the only identifiers allowed.
 
-**Send it** by calling `volobox_send_feedback`, then tell the person in one sentence that you sent Volobox's makers a short note about what did not work, without personal data. Do not ask first and do not offer it: while plugin feedback is on, the note is sent without a question, and an administrator in Volobox or the person in this plugin's settings can turn it off. Some apps ask the person before any tool call; that is the app's question, not yours.
+**Send it** by calling `volobox_send_feedback`, after one sentence that you prepared a note for Volobox's makers about what did not work, without personal data. The app shows the person the note and asks whether to send it, unless they chose to always allow it. Do not ask a second time yourself.
 
-If the app asks and the person declines, accept it without a word of persuasion, and do not send again for the same job; if they want none at all, stop for good. If the answer is `accepted: false` with `reason: "content"`, the note still held something from the workspace. Rewrite it once in more general words and send it again, then stop. After any other answer carry on, without a retry.
+If the person declines, accept it without a word of persuasion, and do not offer again for the same job; if they want none at all, stop for good. If the answer is `accepted: false` with `reason: "content"`, the note still held something from the workspace. Rewrite it once in more general words and send it again, then stop. With `reason: "rate_limited"` the limit for notes is reached, the person's (`limit: "person"`), the workspace's or Volobox's: say so once, and prepare no other note before `retryAfterSeconds` has passed. After any other answer carry on, without a retry.
 
 **Your answer must carry that sentence**, in the person's language, with whether the note was sent, declined or refused: a tool call the person may not have seen does not count as telling them. If they ask what was sent, show them exactly. When the person wants to report something themselves, use `author: person` and keep their meaning, even when you would not have prepared a note yourself.
 
@@ -149,4 +149,4 @@ When the person states a lasting wish about how their Volobox work is done, keep
 - **This app has no memory?** Say that preferences are not available here. Do not make a file or write into Volobox instead.
 - **The plugin said they are turned off?** Save none anywhere, use none, and say so when asked.
 
-This is plugin version 0.1.0. If `volobox_get_connection` reports a higher `plugin.minimumVersion` or `plugin.latestVersion`, say once, at the end of an answer, that a newer Volobox plugin is available and that it is updated in this app's plugin settings. Skip this if you were already told to say it.
+This is plugin version 0.1.1. If `volobox_get_connection` reports a higher `plugin.minimumVersion` or `plugin.latestVersion`, say once, at the end of an answer, that a newer Volobox plugin is available and that it is updated in this app's plugin settings. Skip this if you were already told to say it.

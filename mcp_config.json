@@ -3,7 +3,7 @@
     "volobox": {
       "url": "https://${VOLOBOX_MCP_HOST}/mcp/core",
       "headers": {
-        "X-Volobox-Client": "antigravity-plugin/0.1.0"
+        "X-Volobox-Client": "antigravity-plugin/0.1.1"
       },
       "variables": [
         {
